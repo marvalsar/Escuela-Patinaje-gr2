@@ -1,4 +1,4 @@
-package com.escuela1.v1.Controller;
+package com.escuela1.v1.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -45,6 +45,14 @@ public class index {
     @GetMapping("/eventos")
     public String eventos(){
         return "eventos";
+    }
+    @GetMapping("/registro/estudiante")
+    public String registroEstudiante() {
+        return "estudiantes"; 
+    }
+    @GetMapping("/estudiantes")
+    public String listaEstudiantes() {
+        return "listaestudiantes"; 
     }
 
 }

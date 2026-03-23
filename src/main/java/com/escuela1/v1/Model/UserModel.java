@@ -1,4 +1,4 @@
-package com.escuela1.v1.Model;
+package com.escuela1.v1.model;
 
 import jakarta.persistence.*;
 import lombok.*;
