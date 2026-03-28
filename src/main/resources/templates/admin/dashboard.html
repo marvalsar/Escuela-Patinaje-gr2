@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head(${titulo})}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light-gradient">
+
+    <!-- For simplicity, reusing the base navbar, though an Admin might have a specific one -->
+    <div th:replace="~{fragments/base :: navbar}"></div>
+
+    <div class="container mt-5 pt-5 mb-5 flex-grow-1">
+        <h1 class="mb-4 text-primary fw-bold" th:text="${titulo}"></h1>
+        
+        <div class="row g-4 mt-3">
+            <div class="col-md-4">
+                <div class="card shadow-lg border-0 rounded-4 p-4 bg-white h-100 position-relative border-start border-primary border-5">
+                    <h3 class="fw-bold">Gestión de Instructores</h3>
+                    <p class="text-muted">Añade, edita, o visualiza el cuerpo docente de Roller Speed.</p>
+                    <button class="btn btn-outline-primary mt-auto rounded-pill fw-bold">Administrar Personal</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-lg border-0 rounded-4 p-4 bg-white h-100 position-relative border-start border-warning border-5">
+                    <h3 class="fw-bold">Clases Programadas</h3>
+                    <p class="text-muted">Crea grupos, asigna niveles y organiza los horarios para todos los alumnos.</p>
+                    <button class="btn btn-warning mt-auto rounded-pill text-dark fw-bold btn-glow-warning">Gestionar Clases</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-lg border-0 rounded-4 p-4 bg-white h-100 position-relative border-start border-success border-5">
+                    <h3 class="fw-bold">Reporte de Pagos</h3>
+                    <p class="text-muted">Control financiero centralizado. Revisa alumnos al día o en estado de mora.</p>
+                    <button class="btn btn-success mt-auto rounded-pill shadow-sm fw-bold">Ir a Finanzas</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/base :: footer}"></div>
+</body>
+</html>

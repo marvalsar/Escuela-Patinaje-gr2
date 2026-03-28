@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head(${titulo})}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light-gradient">
+
+    <div th:replace="~{fragments/base :: navbar}"></div>
+
+    <div class="container mt-5 pt-5 mb-5 flex-grow-1">
+        <h1 class="mb-4 text-warning fw-bold text-glow" th:text="${titulo}"></h1>
+        <div class="card shadow border-0 rounded-4 p-5 bg-white mb-4">
+            <h4 class="fw-bolder">Seleccionar Clase Actual</h4>
+            <select class="form-select form-select-lg w-50 mb-4 bg-light shadow-sm border-0">
+                <option selected disabled>-- Elige tu clase de hoy --</option>
+                <option value="1">Lunes 4PM - Avanzado</option>
+                <option value="2">Miércoles 5PM - Principiantes</option>
+            </select>
+            
+            <hr>
+            
+            <h4 class="fw-bolder text-secondary">Listado de Inscritos</h4>
+            <table class="table table-hover mt-3 shadow-sm rounded-3 overflow-hidden text-center align-middle">
+                <thead class="bg-premium text-light">
+                    <tr>
+                        <th class="py-3">ID Alumno</th>
+                        <th class="py-3">Nombre</th>
+                        <th class="py-3">Presente</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="fw-bold">001</td>
+                        <td>Carlos Jimenez</td>
+                        <td>
+                            <div class="form-check d-flex justify-content-center">
+                                <input class="form-check-input bg-success border-0 shadow-sm" style="width: 25px; height: 25px;" type="checkbox" checked>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">002</td>
+                        <td>María Gonzales</td>
+                        <td>
+                            <div class="form-check d-flex justify-content-center">
+                                <input class="form-check-input bg-success border-0 shadow-sm" style="width: 25px; height: 25px;" type="checkbox">
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <button class="btn btn-warning mt-4 rounded-pill btn-glow-warning fw-bold text-dark px-5 py-3 w-100 fs-5">Guardar Asistencia del Grupo</button>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/base :: footer}"></div>
+</body>
+</html>

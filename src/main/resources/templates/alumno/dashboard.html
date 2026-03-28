@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head(${titulo})}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light-gradient">
+
+    <div th:replace="~{fragments/base :: navbar}"></div>
+
+    <div class="container mt-5 pt-5 mb-5 flex-grow-1">
+        <h1 class="mb-4 text-warning text-glow" th:text="${titulo}"></h1>
+        
+        <div class="card shadow-lg border-0 rounded-4 p-5 bg-white glass-panel w-100">
+            <h3 class="fw-bolder">Tus Clases Activas</h3>
+            <div class="alert alert-info border-0 shadow-sm mt-3 d-flex align-items-center">
+                <i class="fs-4 me-3">&#128680;</i>
+                <div>
+                    <h5 class="fw-bold mb-1">¡Aún no estás asignado!</h5>
+                    <span>Por favor espera a que Coordinación valide tu inscripción y determine tu nivel de habilidad (Principiante o Avanzado).</span>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <h4 class="fw-bolder text-success">Estado Financiero</h4>
+            <div class="d-flex justify-content-between align-items-center mt-3 bg-light p-3 rounded-4 shadow-sm border border-success">
+                <div>
+                    <strong>Último Pago:</strong> Cuota de Mensualidad cancelada.
+                </div>
+                <span class="badge bg-success fs-6 rounded-pill">Al Día</span>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/base :: footer}"></div>
+</body>
+</html>

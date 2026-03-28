@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head(${titulo})}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light-gradient">
+
+    <div th:replace="~{fragments/base :: navbar}"></div>
+
+    <div class="container mt-5 pt-5 mb-5 flex-grow-1">
+        <h1 class="mb-4 text-warning fw-bold text-glow" th:text="${titulo}"></h1>
+        
+        <div class="row g-4 mt-2">
+            <div class="col-md-8">
+                <div class="card shadow-lg border-0 rounded-4 p-5 bg-white h-100 glass-panel">
+                    <h3 class="fw-bolder mb-4">Registrar Nuevo Pago</h3>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Método de Pago Seleccionado</label>
+                            <select class="form-select form-select-lg border-0 shadow-sm bg-light">
+                                <option>Transferencia Bancaria (Nequi / Bancolombia)</option>
+                                <option>Efectivo (En Sede)</option>
+                                <option>Tarjeta de Crédito / PSE</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Monto a Cancelar ($ COP)</label>
+                            <input type="number" class="form-control form-control-lg border-0 shadow-sm bg-light fw-bold" value="120000">
+                        </div>
+                        <button class="btn btn-primary rounded-pill mt-4 fw-bold fs-5 w-100 py-3 shadow">Notificar Pago al Administrador</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow border-0 rounded-4 p-4 bg-premium text-light h-100">
+                    <h3 class="fw-bold text-warning text-glow mb-4">Tu Historial</h3>
+                    <ul class="list-group list-group-flush mt-3 rounded-3 shadow-sm border-0">
+                        <li class="list-group-item bg-light text-dark fw-bold d-flex justify-content-between align-items-center mb-2 rounded-3">
+                            <span>Febrero 2026</span>
+                            <span class="badge bg-success rounded-pill px-3 py-2">PAGADO</span>
+                        </li>
+                        <li class="list-group-item bg-light text-dark fw-bold d-flex justify-content-between align-items-center mb-2 rounded-3">
+                            <span>Marzo 2026</span>
+                            <span class="badge bg-warning text-dark rounded-pill px-3 py-2">PENDIENTE</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/base :: footer}"></div>
+</body>
+</html>

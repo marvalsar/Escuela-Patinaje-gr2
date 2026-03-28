@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Gestión de Instructores')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+    <div th:replace="~{fragments/base :: navbar}"></div>
+
+    <div class="container mt-5 pt-5 mb-5 flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="text-primary fw-bold" th:text="${titulo}"></h1>
+            <a href="/admin/dashboard" class="btn btn-outline-primary rounded-pill">← Volver al Panel</a>
+        </div>
+
+        <div class="card shadow-lg border-0 rounded-4 p-4 bg-white">
+            <h3 class="fw-bold mb-4">Listado de Instructores</h3>
+
+            <div th:if="${#lists.isEmpty(instructores)}" class="alert alert-info rounded-3 p-4">
+                <strong>ℹ️ Sin registros:</strong> No hay instructores registrados en el sistema aún.
+            </div>
+
+            <div th:if="${not #lists.isEmpty(instructores)}" class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-warning">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Género</th>
+                            <th>Fecha Nacimiento</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="instructor : ${instructores}">
+                            <td th:text="${instructor.id}"></td>
+                            <td th:text="${instructor.nombre}"></td>
+                            <td th:text="${instructor.correo}"></td>
+                            <td th:text="${instructor.telefono}"></td>
+                            <td th:text="${instructor.genero}"></td>
+                            <td th:text="${#temporals.format(instructor.fechaNacimiento, 'dd/MM/yyyy')}"></td>
+                            <td>
+                                <span th:if="${instructor.isActive}" class="badge bg-success rounded-pill">Activo</span>
+                                <span th:if="${not instructor.isActive}" class="badge bg-danger rounded-pill">Inactivo</span>
+                            </td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-warning rounded-pill">Editar</button>
+                                <button class="btn btn-sm btn-outline-danger rounded-pill">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${not #lists.isEmpty(instructores)}" class="mt-4 text-muted text-center">
+                <small>Total de instructores: <strong th:text="${#lists.size(instructores)}"></strong></small>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/base :: footer}"></div>
+</body>
+</html>

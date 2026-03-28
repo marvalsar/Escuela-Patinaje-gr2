@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments/base :: head(${titulo})}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light-gradient">
+
+    <div th:replace="~{fragments/base :: navbar}"></div>
+
+    <div class="container mt-5 pt-5 mb-5 flex-grow-1">
+        <h1 class="mb-4 text-primary fw-bold text-glow" th:text="${titulo}"></h1>
+
+        <!-- Si no hay registros -->
+        <div th:if="${#lists.isEmpty(estudiantes)}" class="alert alert-info text-center shadow-sm rounded-3">
+            ✅ No hay estudiantes registrados en el sistema aún.
+        </div>
+
+        <!-- Si hay registros -->
+        <div th:if="${not #lists.isEmpty(estudiantes)}">
+            <div class="card shadow-lg border-0 rounded-4 p-4 bg-white">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-dark rounded-3">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Género</th>
+                            <th>Fecha Nacimiento</th>
+                            <th>Estado</th>
+                            <th>Rol</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="estudiante : ${estudiantes}">
+                            <td th:text="${estudiante.id}"></td>
+                            <td th:text="${estudiante.nombre}"></td>
+                            <td th:text="${estudiante.correo}"></td>
+                            <td th:text="${estudiante.telefono}"></td>
+                            <td th:text="${estudiante.genero}"></td>
+                            <td th:text="${#temporals.format(estudiante.fechaNacimiento, 'dd/MM/yyyy')}"></td>
+                            <td>
+                                <span th:if="${estudiante.isActive}" class="badge bg-success rounded-pill">Activo</span>
+                                <span th:if="${not estudiante.isActive}" class="badge bg-danger rounded-pill">Inactivo</span>
+                            </td>
+                            <td th:text="${estudiante.rol}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="fs-5 fw-bold text-muted">Total de estudiantes registrados: <span class="text-primary" th:text="${#lists.size(estudiantes)}"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/base :: footer}"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

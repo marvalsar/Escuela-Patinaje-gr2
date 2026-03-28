@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Misión & Visión')}"></head>
+<body class="d-flex flex-column min-vh-100">
+
+    <div th:replace="~{fragments/base :: navbar}"></div>
+
+    <div class="hero-section d-flex align-items-center">
+        <div class="container text-center text-white hero-content p-5 rounded-4 shadow-lg glass-panel">
+            <h1 class="display-3 fw-bolder mb-3 text-glow">Misión & Visión</h1>
+            <p class="lead fs-3 mb-4 fw-light text-gradient-light">Construimos una comunidad de patinadores responsables, competitivos y felices en Santa Marta.</p>
+            <a href="/auth/registro" class="btn btn-glow btn-warning btn-lg px-5 py-3 rounded-pill fw-bold text-dark fs-4 animate-bounce">
+                ¡Únete a nosotros!
+            </a>
+        </div>
+    </div>
+
+    <div class="container my-5 py-5">
+        <div class="row g-5">
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 shadow-sm bg-white h-100">
+                    <h2 class="fw-bold">Nuestra Misión</h2>
+                    <p class="text-muted">Brindar formación integral en patinaje de velocidad, con procesos pedagógicos seguros y especializados para todas las edades.</p>
+                    <p class="text-muted">Acompañamos el desarrollo físico, emocional y competitivo de cada estudiante, con enfoque en disciplina, trabajo en equipo y valores éticos.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 rounded-4 shadow-sm bg-white h-100">
+                    <h2 class="fw-bold">Nuestra Visión</h2>
+                    <p class="text-muted">Ser la escuela de patinaje de referencia en la región caribe, líder en resultados, innovación y formación de campeones ciudadanos.</p>
+                    <p class="text-muted">Impulsamos un proyecto sostenible que inspire a nuevas generaciones a transformar el deporte en una manera de vivir saludable y con propósito.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/base :: footer}"></div>
+</body>
+</html>

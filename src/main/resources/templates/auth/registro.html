@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Registro Aspirante')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light-gradient">
+
+    <div th:replace="~{fragments/base :: navbar}"></div>
+
+    <div class="container mt-5 pt-5 mb-5 flex-grow-1 d-flex justify-content-center align-items-center">
+        <div class="card shadow-lg border-0 rounded-4 w-100 mt-4" style="max-width: 600px;">
+            <div class="card-header bg-premium text-white text-center py-4 rounded-top-4">
+                <h2 class="mb-0 fw-bold">Inscripción en Línea</h2>
+                <p class="mb-0 opacity-75">Únete a Roller Speed fácil y rápido</p>
+            </div>
+            <div class="card-body p-5 bg-white rounded-bottom-4">
+                
+                <div th:if="${error}" class="alert alert-danger shadow-sm rounded-3">
+                    <p th:text="${error}" class="mb-0 fw-bold"></p>
+                </div>
+                <div th:if="${exito}" class="alert alert-success shadow-sm rounded-3">
+                    <p th:text="${exito}" class="mb-0 fw-bold"></p>
+                </div>
+
+                <form th:action="@{/auth/registro}" th:object="${usuario}" method="post">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Nombre Completo</label>
+                        <input type="text" class="form-control form-control-lg rounded-3 bg-light border-0 shadow-sm" th:field="*{nombre}" required placeholder="Ej. Juan Pérez">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-bold">Fecha de Nacimiento</label>
+                            <input type="date" class="form-control form-control-lg rounded-3 bg-light border-0 shadow-sm" th:field="*{fechaNacimiento}" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-bold">Género</label>
+                            <select class="form-select form-select-lg rounded-3 bg-light border-0 shadow-sm" th:field="*{genero}">
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Correo Electrónico</label>
+                        <input type="email" class="form-control form-control-lg rounded-3 bg-light border-0 shadow-sm" th:field="*{correo}" required placeholder="tu@correo.com">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-bold">Teléfono</label>
+                            <input type="tel" class="form-control form-control-lg rounded-3 bg-light border-0 shadow-sm" th:field="*{telefono}" required placeholder="300...">
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-bold">Contraseña de Acceso</label>
+                            <input type="password" class="form-control form-control-lg rounded-3 bg-light border-0 shadow-sm" th:field="*{password}" required placeholder="Crea tu clave secreta">
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-warning btn-lg rounded-pill fw-bold fs-5 btn-glow-warning text-dark py-3">
+                            Completar Inscripción
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/base :: footer}"></div>
+</body>
+</html>
